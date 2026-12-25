@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="国内口腔行业资讯，追踪医院采购、院企合作、产品服务、企业披露与科研成果。每日更新，查看原文、预算和项目进展。">
+  <meta name="theme-color" content="#1458c9">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+  <title>口腔雷达 · 国内口腔行业动态</title>
+  <link rel="icon" href="./radar.svg">
+  <link rel="alternate" type="application/rss+xml" title="口腔雷达" href="./feed.xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./status.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a href="#home" class="brand"><img src="./radar.svg" width="40" height="40" alt=""><span>口腔雷达<small>DENTAL RADAR</small></span></a>
+    <nav aria-label="栏目">
+      <a href="#home">行业动态</a><a href="#bid">医院采购</a><a href="#saved">我的收藏</a><a href="#sources">信源</a>
+    </nav>
+    <label class="search"><span data-i="search"></span><input type="search" placeholder="搜索医院、企业、项目…" aria-label="搜索医院、企业、项目"></label>
+    <button class="icon" id="about" title="关于口腔雷达" aria-label="关于口腔雷达" data-i="info"></button>
+  </div></header>
+  <main class="wrap" id="main">
+    <div id="edition"></div>
+    <div id="cover"></div>
+    <div id="board">
+      <section id="stream">
+        <div id="tools"></div>
+        <div id="count" role="status"></div>
+        <div id="feed"><p class="empty">正在读取最新一期…</p></div>
+        <button id="more" hidden>继续加载</button>
+      </section>
+      <aside id="side"></aside>
+    </div>
+    <section id="sources" hidden></section>
+    <noscript>查看所有动态及筛选功能请打开 JavaScript，或订阅下方 RSS。</noscript>
+  </main>
+  <footer><div class="wrap"><span>口腔雷达 · 段小段</span><a href="#about">关于与评分规则</a><a href="./feed.xml">订阅 RSS</a><a href="https://github.com/ROMISUKI/dental-radar" target="_blank" rel="noopener">GitHub ↗</a></div></footer>
+  <dialog id="detail" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
+  <div id="toast" role="status"></div>
+</body></html>
