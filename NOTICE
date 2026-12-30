@@ -2,7 +2,8 @@
 制作：段小段
 
 本项目的首批国内信源、分类和事件评分规则源自本地口腔行业配置，
-参考数字生命卡兹克的开源项目 https://github.com/KKKKhazix/AIHOT 。
+资讯时间轴、侧栏、分类切换与移动端导航按数字生命卡兹克的开源项目
+https://github.com/KKKKhazix/AIHOT 适配为静态网页。
 Copyright (c) 2026 数字生命卡兹克. MIT License (see LICENSE).
 原项目名称和标志不在授权范围内。
 

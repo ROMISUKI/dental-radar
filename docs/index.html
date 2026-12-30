@@ -2,42 +2,78 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="国内口腔行业资讯，追踪医院采购、院企合作、产品服务、企业披露与科研成果。每日更新，查看原文、预算和项目进展。">
-  <meta name="theme-color" content="#1458c9">
+  <meta name="theme-color" content="#fafbf9">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
   <title>口腔雷达 · 国内口腔行业动态</title>
   <link rel="icon" href="./radar.svg">
   <link rel="alternate" type="application/rss+xml" title="口腔雷达" href="./feed.xml">
-  <link rel="stylesheet" href="./style.css">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
   <script defer src="./status.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=2"></script>
 </head>
 <body>
-  <header><div class="wrap top">
-    <a href="#home" class="brand"><img src="./radar.svg" width="40" height="40" alt=""><span>口腔雷达<small>DENTAL RADAR</small></span></a>
-    <nav aria-label="栏目">
-      <a href="#home">行业动态</a><a href="#bid">医院采购</a><a href="#saved">我的收藏</a><a href="#sources">信源</a>
+  <a class="skip" href="#main">跳到正文</a>
+  <aside class="sidebar">
+    <a href="#home" class="brand" aria-label="口腔雷达首页"><span data-i="tooth"></span><strong>口腔雷达</strong></a>
+    <nav aria-label="主导航">
+      <small>内容</small>
+      <a href="#picks" class="picks"><span data-i="bolt"></span>精选</a>
+      <a href="#home"><span data-i="list"></span><span class="long">全部口腔动态</span><span class="short">动态</span></a>
+      <a href="#bid"><span data-i="briefcase"></span><span class="long">医院采购</span><span class="short">采购</span></a>
+      <button class="closing" data-stage="临近截止"><span data-i="clock"></span>近期截止<small id="closing-count"></small></button>
+      <a href="#saved"><span data-i="bookmark"></span>收藏<small id="saved-count"></small></a>
+      <a href="#sources"><span data-i="rss"></span><span class="long">信源与更新</span><span class="short">信源</span></a>
     </nav>
-    <label class="search"><span data-i="search"></span><input type="search" placeholder="搜索医院、企业、项目…" aria-label="搜索医院、企业、项目"></label>
-    <button class="icon" id="about" title="关于口腔雷达" aria-label="关于口腔雷达" data-i="info"></button>
-  </div></header>
-  <main class="wrap" id="main">
-    <div id="edition"></div>
-    <div id="cover"></div>
-    <div id="board">
-      <section id="stream">
-        <div id="tools"></div>
-        <div id="count" role="status"></div>
-        <div id="feed"><p class="empty">正在读取最新一期…</p></div>
-        <button id="more" hidden>继续加载</button>
-      </section>
-      <aside id="side"></aside>
+    <div class="rail-extra">
+      <small>专题追踪</small>
+      <div id="topics"></div>
+      <a href="#about"><span data-i="info"></span>关于与评分</a>
     </div>
+    <button id="theme" aria-haspopup="dialog" aria-controls="palette" aria-expanded="false">
+      <span data-i="palette"></span>主题<span id="theme-name" class="long"></span><span class="long" data-i="up"></span>
+    </button>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="heading">
+      <a href="#home" class="brand" aria-label="口腔雷达首页"><span data-i="tooth"></span><strong>口腔雷达</strong></a>
+      <h1 id="page-title">全部口腔动态</h1>
+      <div class="mode" aria-label="动态范围"><button data-route="picks">精选</button><button data-route="home">全部</button></div>
+      <div id="edition"></div>
+      <div class="phone-actions">
+        <button class="icon" data-filters aria-label="筛选" aria-expanded="false" aria-controls="filter-panel" data-i="sliders"></button>
+        <button class="icon" id="find" aria-label="搜索" aria-expanded="false" aria-controls="search" data-i="search"></button>
+      </div>
+    </header>
+    <section id="board" aria-labelledby="page-title">
+      <div class="topline">
+        <div class="tabs" aria-label="分类"></div>
+        <label class="search" id="search"><span data-i="search"></span><input type="search" placeholder="搜索标题、摘要…" aria-label="搜索医院、企业、项目" aria-keyshortcuts="/"><kbd>/</kbd></label>
+      </div>
+      <div class="actions">
+        <span id="count" role="status"></span>
+        <button data-reset hidden>重置</button>
+        <span id="sort"></span>
+        <button class="control" data-filters aria-expanded="false" aria-controls="filter-panel"><span data-i="sliders"></span>筛选</button>
+        <button class="control" id="unread" aria-pressed="false"><span data-i="check"></span>只看未读</button>
+      </div>
+      <div id="filter-panel"></div>
+      <div id="applied"></div>
+      <p id="tip"></p>
+      <div id="feed"><p class="empty">正在读取最新一期…</p></div>
+      <button id="more" hidden>继续加载</button>
+    </section>
     <section id="sources" hidden></section>
     <noscript>查看所有动态及筛选功能请打开 JavaScript，或订阅下方 RSS。</noscript>
+    <footer><span>口腔雷达 · 段小段</span><button id="about">关于与评分规则</button><a href="./feed.xml">订阅 RSS</a><a href="https://github.com/ROMISUKI/dental-radar" target="_blank" rel="noopener">GitHub ↗</a></footer>
   </main>
-  <footer><div class="wrap"><span>口腔雷达 · 段小段</span><a href="#about">关于与评分规则</a><a href="./feed.xml">订阅 RSS</a><a href="https://github.com/ROMISUKI/dental-radar" target="_blank" rel="noopener">GitHub ↗</a></div></footer>
+  <button class="icon" id="to-top" aria-label="回到顶部" data-i="up" hidden></button>
+  <dialog id="palette" aria-labelledby="palette-title">
+    <div><div class="modalbar"><h2 id="palette-title">阅读主题</h2><button class="icon" aria-label="关闭主题" data-i="close"></button></div>
+    <div id="theme-options"></div></div>
+  </dialog>
   <dialog id="detail" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
   <div id="toast" role="status"></div>
 </body></html>
